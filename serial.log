@@ -1,0 +1,29 @@
+
+========================================
+  NexusOS Kernel Starting...
+========================================
+[OK] Multiboot magic verified
+[..] Initializing GDT...
+[OK] GDT initialized
+[..] Initializing IDT...
+[OK] IDT initialized
+[..] Initializing PIT timer...
+[OK] Timer running at 100 Hz
+[OK] Interrupts enabled
+[..] Initializing memory manager...
+     Total memory: 255 MB
+[OK] PMM initialized, free pages: 65130
+[OK] Kernel heap initialized (4 MB)
+[..] Initializing keyboard...
+[OK] PS/2 keyboard ready
+[..] Initializing framebuffer...
+     Framebuffer at: 0xfd000000
+     Resolution: 1024x768
+[OK] Double buffer allocated (3072 KB)
+[..] Initializing mouse...
+[OK] PS/2 mouse ready
+[..] Starting desktop environment...
+[OK] Desktop ready!
+========================================
+  NexusOS is running!
+========================================
