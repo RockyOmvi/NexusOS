@@ -156,3 +156,11 @@ void utoa(uint32_t value, char* str, int base) {
         p2--;
     }
 }
+
+int atoi(const char* str) {
+    int res = 0, sign = 1, i = 0;
+    if (str[0] == '-') { sign = -1; i++; }
+    for (; str[i] >= '0' && str[i] <= '9'; i++)
+        res = res * 10 + str[i] - '0';
+    return sign * res;
+}

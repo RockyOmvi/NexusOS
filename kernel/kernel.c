@@ -248,7 +248,12 @@ void kernel_main(uint32_t magic, multiboot_info_t* mboot) {
             /* Process input events while waiting */
             while (keyboard_has_event()) {
                 key_event_t ke = keyboard_get_event();
-                (void)ke; /* TODO: dispatch to focused window */
+                uint32_t wc = wm_get_window_count();
+                if (wc > 0) {
+                    window_t* fw = wm_get_window_at(wc - 1);
+                    if (fw && (fw->flags & WIN_FLAG_FOCUSED) && fw->on_key)
+                        fw->on_key(fw, ke);
+                }
             }
             hlt();
             continue;

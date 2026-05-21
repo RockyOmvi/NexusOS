@@ -7,6 +7,7 @@
 
 #include "../kernel/types.h"
 #include "../drivers/framebuffer.h"
+#include "../drivers/keyboard.h"
 #include "graphics.h"
 
 #define MAX_WINDOWS 32
@@ -31,6 +32,7 @@ struct window;
 /* Window draw callback */
 typedef void (*window_draw_fn)(struct window* win);
 typedef void (*window_event_fn)(struct window* win, int32_t mx, int32_t my, bool click);
+typedef void (*window_key_fn)(struct window* win, key_event_t event);
 
 /* Window structure */
 typedef struct window {
@@ -44,6 +46,7 @@ typedef struct window {
     /* Callbacks */
     window_draw_fn  on_draw;
     window_event_fn on_event;
+    window_key_fn   on_key;
     void*    user_data;
 
     /* For restore after maximize */

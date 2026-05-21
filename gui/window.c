@@ -44,6 +44,7 @@ window_t* wm_create_window(const char* title, int32_t x, int32_t y,
     win->bg_color = COLOR_WINDOW_BODY;
     win->on_draw = NULL;
     win->on_event = NULL;
+    win->on_key = NULL;
     win->user_data = NULL;
 
     windows[window_count++] = win;

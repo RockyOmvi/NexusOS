@@ -19,5 +19,6 @@ char* strncpy(char* dest, const char* src, size_t n);
 char* strcat(char* dest, const char* src);
 void  itoa(int value, char* str, int base);
 void  utoa(uint32_t value, char* str, int base);
+int   atoi(const char* str);
 
 #endif /* STRING_H */

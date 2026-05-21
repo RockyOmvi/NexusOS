@@ -12,7 +12,7 @@
 [OK] Interrupts enabled
 [..] Initializing memory manager...
      Total memory: 255 MB
-[OK] PMM initialized, free pages: 65130
+[OK] PMM initialized, free pages: 65129
 [OK] Kernel heap initialized (4 MB)
 [..] Initializing keyboard...
 [OK] PS/2 keyboard ready

@@ -158,11 +158,14 @@ void gfx_fill_circle(int32_t cx, int32_t cy, int32_t r, color_t color) {
 /* Vertical gradient */
 void gfx_draw_gradient_v(int32_t x, int32_t y, uint32_t w, uint32_t h,
                           color_t top, color_t bottom) {
+    if (h == 0) return;
+    int32_t tr = color_r(top), tg = color_g(top), tb = color_b(top), ta = color_a(top);
+    int32_t br = color_r(bottom), bg = color_g(bottom), bb = color_b(bottom), ba = color_a(bottom);
     for (uint32_t j = 0; j < h; j++) {
-        uint8_t r = color_r(top) + (color_r(bottom) - color_r(top)) * j / h;
-        uint8_t g = color_g(top) + (color_g(bottom) - color_g(top)) * j / h;
-        uint8_t b = color_b(top) + (color_b(bottom) - color_b(top)) * j / h;
-        uint8_t a = color_a(top) + (color_a(bottom) - color_a(top)) * j / h;
+        uint8_t r = (uint8_t)(tr + (br - tr) * (int32_t)j / (int32_t)h);
+        uint8_t g = (uint8_t)(tg + (bg - tg) * (int32_t)j / (int32_t)h);
+        uint8_t b = (uint8_t)(tb + (bb - tb) * (int32_t)j / (int32_t)h);
+        uint8_t a = (uint8_t)(ta + (ba - ta) * (int32_t)j / (int32_t)h);
         color_t c = make_color(r, g, b, a);
         for (uint32_t i = 0; i < w; i++) {
             fb_put_pixel(x + i, y + j, c);
@@ -173,11 +176,14 @@ void gfx_draw_gradient_v(int32_t x, int32_t y, uint32_t w, uint32_t h,
 /* Horizontal gradient */
 void gfx_draw_gradient_h(int32_t x, int32_t y, uint32_t w, uint32_t h,
                           color_t left, color_t right) {
+    if (w == 0) return;
+    int32_t lr = color_r(left), lg = color_g(left), lb = color_b(left), la = color_a(left);
+    int32_t rr = color_r(right), rg = color_g(right), rb = color_b(right), ra = color_a(right);
     for (uint32_t i = 0; i < w; i++) {
-        uint8_t r = color_r(left) + (color_r(right) - color_r(left)) * i / w;
-        uint8_t g = color_g(left) + (color_g(right) - color_g(left)) * i / w;
-        uint8_t b = color_b(left) + (color_b(right) - color_b(left)) * i / w;
-        uint8_t a = color_a(left) + (color_a(right) - color_a(left)) * i / w;
+        uint8_t r = (uint8_t)(lr + (rr - lr) * (int32_t)i / (int32_t)w);
+        uint8_t g = (uint8_t)(lg + (rg - lg) * (int32_t)i / (int32_t)w);
+        uint8_t b = (uint8_t)(lb + (rb - lb) * (int32_t)i / (int32_t)w);
+        uint8_t a = (uint8_t)(la + (ra - la) * (int32_t)i / (int32_t)w);
         color_t c = make_color(r, g, b, a);
         for (uint32_t j = 0; j < h; j++) {
             fb_put_pixel(x + i, y + j, c);
@@ -196,3 +202,4 @@ bool rect_intersects(rect_t* a, rect_t* b) {
            a->y < b->y + (int32_t)b->height &&
            a->y + (int32_t)a->height > b->y;
 }
+
